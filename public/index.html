@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>毕业升学助手 · 智能择校与奖学金规划</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>毕业升学助手</h1>
+  <p>填一次背景,获得「选校 · 奖学金 · 申请时间线」个性化方案</p>
+</header>
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="plan">🎯 我的方案</button>
+  <button class="tab" data-tab="ask">🤖 AI 顾问</button>
+  <button class="tab" data-tab="schools">🏫 学校库</button>
+  <button class="tab" data-tab="programs">📚 专业与科目</button>
+  <button class="tab" data-tab="scholarships">🎓 奖学金库</button>
+  <button class="tab" data-tab="saved">⭐ 收藏 <span id="savedCount">0</span></button>
+</nav>
+<main>
+  <section id="plan" class="panel active">
+    <form id="profileForm" class="form card">
+      <h2>第 1 步:你的背景</h2>
+      <div class="fields">
+        <label>目标学历
+          <select name="level"><option>硕士</option><option>博士</option><option>本科</option></select></label>
+        <label>意向专业方向
+          <select name="field" id="fField"><option value="">不限</option></select></label>
+        <label>GPA
+          <span class="inline"><input name="gpa" type="number" step="0.01" min="0" max="100" placeholder="如 3.6">
+          <select name="gpaScale"><option value="4">4.0 制</option><option value="5">5.0 制</option><option value="100">百分制</option></select></span></label>
+        <label>雅思总分(没有可留空)
+          <input name="ielts" type="number" step="0.5" min="0" max="9" placeholder="如 7.0"></label>
+        <label>年度预算
+          <select name="budget"><option value="low">较低(倾向低学费)</option><option value="mid">中等</option><option value="high" selected>不限/充足</option></select></label>
+        <label>工作年限
+          <input name="workYears" type="number" min="0" max="30" value="0"></label>
+        <label>申请截止日期(可选,默认次年 12 月中旬)
+          <input name="deadline" type="date"></label>
+      </div>
+      <fieldset><legend>意向国家/地区(可多选)</legend><div id="fCountries" class="checks"></div></fieldset>
+      <fieldset><legend>背景亮点</legend>
+        <div class="checks">
+          <label><input type="checkbox" name="research"> 有科研经历</label>
+          <label><input type="checkbox" name="internship"> 有相关实习</label>
+          <label><input type="checkbox" name="publication"> 有论文/竞赛成果</label>
+        </div></fieldset>
+      <button class="primary" type="submit">生成我的方案</button>
+    </form>
+    <div id="result" hidden>
+      <div class="actions">
+        <button id="aiExplain" class="primary">🤖 让 AI 解读我的方案</button>
+        <button id="exportIcs">📅 导出时间线到日历</button>
+      </div>
+      <div id="aiBox" class="card ai" hidden></div>
+      <h2>推荐学校</h2><div id="rSchools" class="grid"></div>
+      <h2>奖学金匹配</h2><div id="rScholars" class="grid"></div>
+      <h2>申请时间线</h2><ol id="rTimeline" class="timeline"></ol>
+    </div>
+  </section>
+
+  <section id="ask" class="panel">
+    <div class="card chat">
+      <p class="meta" id="aiStatus"></p>
+      <div id="chatLog" class="log"></div>
+      <div class="suggest" id="suggest"></div>
+      <form id="chatForm" class="chatform">
+        <input id="chatInput" maxlength="500" placeholder="问点什么,例如:我 GPA 3.3 能申请哪些学校?" autocomplete="off">
+        <button class="primary" type="submit">发送</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="schools" class="panel">
+    <div class="filters">
+      <input id="sSearch" type="search" placeholder="搜索学校名称或城市">
+      <select id="sCountry"><option value="">全部国家/地区</option></select>
+      <select id="sField"><option value="">全部专业方向</option></select>
+      <select id="sTuition"><option value="">学费水平不限</option><option>低</option><option>中</option><option>高</option></select>
+    </div>
+    <div id="schoolList" class="grid"></div>
+  </section>
+  <section id="programs" class="panel">
+    <div class="filters"><input id="pSearch" type="search" placeholder="搜索专业方向,如:计算机"></div>
+    <div id="programList" class="grid"></div>
+  </section>
+  <section id="scholarships" class="panel">
+    <div class="filters">
+      <input id="aSearch" type="search" placeholder="搜索奖学金名称">
+      <select id="aCountry"><option value="">全部国家/地区</option></select>
+      <select id="aLevel"><option value="">全部学历</option><option>本科</option><option>硕士</option><option>博士</option></select>
+    </div>
+    <div id="scholarList" class="grid"></div>
+  </section>
+  <section id="saved" class="panel"><div id="savedList" class="grid"></div></section>
+</main>
+<footer>
+  <p>⚠️ 数据为整理的参考信息(更新于 <span id="updated">-</span>),录取难度和费用为概略估计。学费、截止日期、申请条件经常变化,请以各学校和奖学金官网为准。AI 回答仅供参考。</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

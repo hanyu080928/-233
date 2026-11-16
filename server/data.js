@@ -1,17 +1,18 @@
+// 数据说明:selectivity(录取难度 1-5)和 cost 为主观/概略参考值,非官方数据。
 // 示例数据:用于演示筛选与搜索。申请前请务必以各校/奖学金官网最新信息为准。
 const SCHOOLS = [
-  {id:"mit",name:"麻省理工学院 MIT",country:"美国",city:"剑桥(马萨诸塞州)",fields:["计算机","电子工程","机械","数据科学"],tests:["GRE(部分专业可选)","TOEFL/IELTS"],tuition:"高",url:"https://www.mit.edu"},
-  {id:"stanford",name:"斯坦福大学",country:"美国",city:"斯坦福(加州)",fields:["计算机","商科","数据科学","生物医学"],tests:["GRE(视专业)","TOEFL/IELTS"],tuition:"高",url:"https://www.stanford.edu"},
-  {id:"oxford",name:"牛津大学",country:"英国",city:"牛津",fields:["经济","法学","心理学","计算机","教育"],tests:["IELTS/TOEFL"],tuition:"高",url:"https://www.ox.ac.uk"},
-  {id:"cambridge",name:"剑桥大学",country:"英国",city:"剑桥",fields:["计算机","机械","生物医学","经济"],tests:["IELTS/TOEFL"],tuition:"高",url:"https://www.cam.ac.uk"},
-  {id:"ucl",name:"伦敦大学学院 UCL",country:"英国",city:"伦敦",fields:["教育","心理学","数据科学","经济","法学"],tests:["IELTS/TOEFL"],tuition:"高",url:"https://www.ucl.ac.uk"},
-  {id:"eth",name:"苏黎世联邦理工 ETH",country:"瑞士",city:"苏黎世",fields:["计算机","电子工程","机械","数据科学"],tests:["TOEFL/IELTS"],tuition:"低",url:"https://ethz.ch"},
-  {id:"tum",name:"慕尼黑工业大学 TUM",country:"德国",city:"慕尼黑",fields:["机械","电子工程","计算机","数据科学"],tests:["TOEFL/IELTS","部分专业需德语"],tuition:"低",url:"https://www.tum.de"},
-  {id:"toronto",name:"多伦多大学",country:"加拿大",city:"多伦多",fields:["计算机","数据科学","心理学","教育","商科"],tests:["TOEFL/IELTS","GRE(视专业)"],tuition:"中",url:"https://www.utoronto.ca"},
-  {id:"nus",name:"新加坡国立大学 NUS",country:"新加坡",city:"新加坡",fields:["计算机","电子工程","商科","数据科学","生物医学"],tests:["TOEFL/IELTS","GRE(视专业)"],tuition:"中",url:"https://www.nus.edu.sg"},
-  {id:"hku",name:"香港大学",country:"中国香港",city:"香港",fields:["商科","法学","教育","计算机","经济"],tests:["TOEFL/IELTS"],tuition:"中",url:"https://www.hku.hk"},
-  {id:"melb",name:"墨尔本大学",country:"澳大利亚",city:"墨尔本",fields:["教育","商科","生物医学","数据科学","心理学"],tests:["IELTS/TOEFL"],tuition:"中",url:"https://www.unimelb.edu.au"},
-  {id:"tsinghua",name:"清华大学",country:"中国大陆",city:"北京",fields:["计算机","电子工程","机械","经济","商科"],tests:["视项目:推免/统考/申请考核"],tuition:"低",url:"https://www.tsinghua.edu.cn"}
+  {id:"mit",selectivity:5,ielts:7.0,cost:"6-8万美元/年",name:"麻省理工学院 MIT",country:"美国",city:"剑桥(马萨诸塞州)",fields:["计算机","电子工程","机械","数据科学"],tests:["GRE(部分专业可选)","TOEFL/IELTS"],tuition:"高",url:"https://www.mit.edu"},
+  {id:"stanford",selectivity:5,ielts:7.0,cost:"6-8万美元/年",name:"斯坦福大学",country:"美国",city:"斯坦福(加州)",fields:["计算机","商科","数据科学","生物医学"],tests:["GRE(视专业)","TOEFL/IELTS"],tuition:"高",url:"https://www.stanford.edu"},
+  {id:"oxford",selectivity:5,ielts:7.0,cost:"4-6万英镑/年",name:"牛津大学",country:"英国",city:"牛津",fields:["经济","法学","心理学","计算机","教育"],tests:["IELTS/TOEFL"],tuition:"高",url:"https://www.ox.ac.uk"},
+  {id:"cambridge",selectivity:5,ielts:7.5,cost:"4-6万英镑/年",name:"剑桥大学",country:"英国",city:"剑桥",fields:["计算机","机械","生物医学","经济"],tests:["IELTS/TOEFL"],tuition:"高",url:"https://www.cam.ac.uk"},
+  {id:"ucl",selectivity:4,ielts:7.0,cost:"3-5万英镑/年",name:"伦敦大学学院 UCL",country:"英国",city:"伦敦",fields:["教育","心理学","数据科学","经济","法学"],tests:["IELTS/TOEFL"],tuition:"高",url:"https://www.ucl.ac.uk"},
+  {id:"eth",selectivity:5,ielts:6.5,cost:"约 1-2 万瑞士法郎/年(含生活费另计)",name:"苏黎世联邦理工 ETH",country:"瑞士",city:"苏黎世",fields:["计算机","电子工程","机械","数据科学"],tests:["TOEFL/IELTS"],tuition:"低",url:"https://ethz.ch"},
+  {id:"tum",selectivity:3,ielts:6.5,cost:"学费低,生活费约 1-1.5 万欧元/年",name:"慕尼黑工业大学 TUM",country:"德国",city:"慕尼黑",fields:["机械","电子工程","计算机","数据科学"],tests:["TOEFL/IELTS","部分专业需德语"],tuition:"低",url:"https://www.tum.de"},
+  {id:"toronto",selectivity:4,ielts:7.0,cost:"4-6万加元/年",name:"多伦多大学",country:"加拿大",city:"多伦多",fields:["计算机","数据科学","心理学","教育","商科"],tests:["TOEFL/IELTS","GRE(视专业)"],tuition:"中",url:"https://www.utoronto.ca"},
+  {id:"nus",selectivity:4,ielts:6.5,cost:"3-5万新币/年",name:"新加坡国立大学 NUS",country:"新加坡",city:"新加坡",fields:["计算机","电子工程","商科","数据科学","生物医学"],tests:["TOEFL/IELTS","GRE(视专业)"],tuition:"中",url:"https://www.nus.edu.sg"},
+  {id:"hku",selectivity:4,ielts:6.5,cost:"20-30万港币/年",name:"香港大学",country:"中国香港",city:"香港",fields:["商科","法学","教育","计算机","经济"],tests:["TOEFL/IELTS"],tuition:"中",url:"https://www.hku.hk"},
+  {id:"melb",selectivity:3,ielts:6.5,cost:"4-5万澳元/年",name:"墨尔本大学",country:"澳大利亚",city:"墨尔本",fields:["教育","商科","生物医学","数据科学","心理学"],tests:["IELTS/TOEFL"],tuition:"中",url:"https://www.unimelb.edu.au"},
+  {id:"tsinghua",selectivity:5,ielts:0,cost:"视项目,中国大陆学费较低",name:"清华大学",country:"中国大陆",city:"北京",fields:["计算机","电子工程","机械","经济","商科"],tests:["视项目:推免/统考/申请考核"],tuition:"低",url:"https://www.tsinghua.edu.cn"}
 ];
 
 const PROGRAMS = [
@@ -38,3 +39,18 @@ const SCHOLARSHIPS = [
   {name:"香港博士研究生奖学金 HKPFS",country:"中国香港",level:["博士"],covers:"月度津贴与会议/研究补助",who:"申请香港高校博士的优秀学生",timing:"通常随各校博士申请,上一年12月前后",url:"https://cerg1.ugc.edu.hk/hkpfs/index.html"},
   {name:"中国政府奖学金 CSC",country:"中国大陆",level:["本科","硕士","博士"],covers:"学费、住宿、生活费、医疗保险(视类型)",who:"面向外国留学生来华学习;另有国家留学基金委公派项目",timing:"通常春季前后",url:"https://www.campuschina.org"}
 ];
+
+// 奖学金匹配规则(概略,供初筛;具体条件以官网为准)
+const SCHOLARSHIP_RULES = {
+  "Chevening 奖学金": {countries:["英国"], minGpa:3.3, workYears:2},
+  "Gates Cambridge 奖学金": {countries:["英国"], minGpa:3.7, workYears:0},
+  "Fulbright 富布赖特项目": {countries:["美国"], minGpa:3.3, workYears:0},
+  "DAAD 奖学金": {countries:["德国"], minGpa:3.0, workYears:0},
+  "Erasmus Mundus 联合硕士": {countries:[], minGpa:3.2, workYears:0, europe:true},
+  "Vanier 加拿大研究生奖学金": {countries:["加拿大"], minGpa:3.8, workYears:0},
+  "Australia Awards": {countries:["澳大利亚"], minGpa:3.0, workYears:2},
+  "香港博士研究生奖学金 HKPFS": {countries:["中国香港"], minGpa:3.5, workYears:0},
+  "中国政府奖学金 CSC": {countries:["中国大陆"], minGpa:3.0, workYears:0}
+};
+
+module.exports = { SCHOOLS, PROGRAMS, SCHOLARSHIPS, SCHOLARSHIP_RULES, DATA_UPDATED: '2026-11' };

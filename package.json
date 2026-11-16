@@ -1,0 +1,13 @@
+{
+  "name": "grad-guide",
+  "version": "0.1.0",
+  "private": true,
+  "description": "毕业升学助手:智能择校、奖学金匹配、申请时间线与 AI 答疑",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^4.21.2" }
+}

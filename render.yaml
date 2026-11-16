@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: grad-guide
+    runtime: node
+    plan: free            # 答辩前建议改为 starter,避免休眠后首次访问要等约 50 秒
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: ANTHROPIC_API_KEY
+        sync: false       # 在 Render 控制台手动填写,不要写进代码
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-5-5
