@@ -1,0 +1,27 @@
+:root{--bg:#f6f8fb;--card:#fff;--text:#1d2433;--muted:#5d6779;--brand:#2f6fed;--line:#e3e8f0}
+@media(prefers-color-scheme:dark){:root{--bg:#10141c;--card:#192030;--text:#e8ecf4;--muted:#9aa5b8;--brand:#6c9bff;--line:#283246}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.hero{padding:40px 16px 24px;text-align:center;background:linear-gradient(135deg,#2f6fed,#7a5cf0);color:#fff}
+.hero h1{margin:0 0 6px;font-size:2rem}.hero p{margin:0;opacity:.9}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tab{border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:1rem;white-space:nowrap}
+.tab.active{background:var(--brand);color:#fff}
+#savedCount{background:rgba(127,127,127,.25);border-radius:999px;padding:0 7px;font-size:.8rem}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.panel{display:none}.panel.active{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters input,.filters select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font-size:.95rem;flex:1 1 160px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:1.1rem}
+.meta{color:var(--muted);font-size:.9rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:rgba(47,111,237,.12);color:var(--brand);padding:2px 10px;border-radius:999px;font-size:.82rem}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px}
+.row a{color:var(--brand);text-decoration:none;font-weight:500}
+.star{border:1px solid var(--line);background:transparent;border-radius:8px;padding:4px 10px;cursor:pointer;color:var(--muted);font-size:.9rem}
+.star.on{color:#e0a100;border-color:#e0a100}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+footer{max-width:1100px;margin:20px auto;padding:0 16px 40px;color:var(--muted);font-size:.85rem;text-align:center}

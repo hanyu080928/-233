@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>毕业升学助手 · 找学校 / 选专业 / 申请奖学金</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>毕业升学助手</h1>
+  <p>找学校 · 选专业 · 申请奖学金,一站式浏览</p>
+</header>
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="schools" role="tab">🏫 找学校</button>
+  <button class="tab" data-tab="programs" role="tab">📚 专业与科目</button>
+  <button class="tab" data-tab="scholarships" role="tab">🎓 奖学金</button>
+  <button class="tab" data-tab="saved" role="tab">⭐ 我的收藏 <span id="savedCount">0</span></button>
+</nav>
+<main>
+  <section id="schools" class="panel active">
+    <div class="filters">
+      <input id="sSearch" type="search" placeholder="搜索学校名称或城市">
+      <select id="sCountry"><option value="">全部国家/地区</option></select>
+      <select id="sField"><option value="">全部专业方向</option></select>
+      <select id="sTuition"><option value="">学费水平不限</option><option>低</option><option>中</option><option>高</option></select>
+    </div>
+    <div id="schoolList" class="grid"></div>
+  </section>
+  <section id="programs" class="panel">
+    <div class="filters"><input id="pSearch" type="search" placeholder="搜索专业方向,如:计算机"></div>
+    <div id="programList" class="grid"></div>
+  </section>
+  <section id="scholarships" class="panel">
+    <div class="filters">
+      <input id="aSearch" type="search" placeholder="搜索奖学金名称">
+      <select id="aCountry"><option value="">全部国家/地区</option></select>
+      <select id="aLevel"><option value="">全部学历</option><option>本科</option><option>硕士</option><option>博士</option></select>
+    </div>
+    <div id="scholarList" class="grid"></div>
+  </section>
+  <section id="saved" class="panel">
+    <div id="savedList" class="grid"></div>
+  </section>
+</main>
+<footer>
+  <p>⚠️ 页面中的数据为示例整理,仅供初步了解。学费、截止日期、申请条件经常变化,请以各学校和奖学金官方网站为准。</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
